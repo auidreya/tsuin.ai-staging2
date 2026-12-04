@@ -60,7 +60,7 @@ export function HumanView({ animateDemo = true }: { animateDemo?: boolean }) {
             <div className={`${styles.twoCol} ${styles.heroGrid}`}>
               <div>
                 <p className={`${styles.eyebrow} ${styles.eyebrowHuman} ${styles.heroEyebrow}`}>
-                  Open source · Solo plan · Self-hosted
+                  Open source · Solo plan
                 </p>
                 <h1 className={styles.h1}>Train your twin.</h1>
                 <p className={`${styles.lead} ${styles.heroLead}`}>
@@ -158,12 +158,10 @@ export function HumanView({ animateDemo = true }: { animateDemo?: boolean }) {
           <section className={`${styles.section} ${styles.pricing}`}>
             <div className={`${styles.container} ${styles.twoCol} ${styles.pricingGrid}`}>
               <div>
-                <p className={`${styles.eyebrow} ${styles.eyebrowHumanInk}`}>Solo plan · self-hosted</p>
+                <p className={`${styles.eyebrow} ${styles.eyebrowHumanInk}`}>Solo plan</p>
                 <h2 className={`${styles.h2} ${styles.pricingTitle}`}>Own your intelligence.</h2>
                 <div className={styles.priceRow}>
-                  <span className={styles.price}>Open source</span>
-                  <span className={styles.priceTag}>Self-hosted</span>
-                </div>
+                  <span className={styles.price}>Open source</span>                </div>
                 <p className={`${styles.caption} ${styles.priceNote}`}>Launching on Steam</p>
                 <div className={styles.ctaRow}>
                   <ButtonLink href="#waitlist" size="lg">
@@ -232,7 +230,7 @@ export function HumanView({ animateDemo = true }: { animateDemo?: boolean }) {
                 Join the waitlist for the open-source Solo plan and own your twin for good.
               </p>
               <div className={`${styles.ctaRow} ${styles.waitlistCtas}`}>
-                <span className={styles.caption}>Open source · self-hosted on your machine</span>
+                <span className={styles.caption}>Open source · runs on your machine</span>
               </div>
               <div className={styles.formCard}>
                 <WaitlistForm />

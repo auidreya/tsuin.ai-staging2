@@ -48,7 +48,7 @@ const PRICE: Row[] = [
     key: "solo plan",
     value: (
       <>
-        open source <span className={styles.muted}>— self-hosted, no subscription</span>
+        open source <span className={styles.muted}>— runs on your machine, no subscription</span>
       </>
     ),
     wrap: true,
