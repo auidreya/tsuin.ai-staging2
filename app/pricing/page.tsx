@@ -7,8 +7,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
-const TITLE = "Pricing — own your twin outright | tsuin";
-const SOCIAL_TITLE = "Pricing — own your twin outright";
+const TITLE = "Pricing";
+const SOCIAL_TITLE = "Pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

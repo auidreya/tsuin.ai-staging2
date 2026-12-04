@@ -18,7 +18,7 @@ const DESCRIPTION =
   "A Tsuin closed beta tester trained his AI twin with corrections. It copied the way he corrects people instead of the fix, and learned his voice first.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "My AI twin learned how I correct, not the correction | tsuin blog",
+  title: "My AI twin learned how I correct, not the fix | Tsuin blog",
   description: DESCRIPTION,
   socialDescription:
     "I told my AI twin it was wrong. It didn't learn the fix. It learned the way I say “wrong”, and then it learned my voice.",

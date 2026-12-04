@@ -13,7 +13,7 @@ import { RESEARCH, RESEARCH_DESCRIPTION, researchJsonLd } from "@/lib/research";
 const post = RESEARCH;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Continual Learning for Cognitive AI Twins | Tsuin.ai",
+  title: "Research",
   description: RESEARCH_DESCRIPTION,
   socialDescription:
     "What it takes to teach a twin a second thing without erasing the first: the trade we measured, the 8% mix that fixed it, and the one number between us and a real result.",

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { SITE_NAME } from "./site";
 
 const OG_IMAGE = {
-  url: "/assets/og-cover-v2.png",
+  url: "/assets/og-cover-v3.png",
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "tsuin (Train your twin). A personal pre-AGI that learns your reasoning from your own corrections and runs on your machine.",
+  alt: "Tsuin: Train your twin. Cognitive AI Twin is a personal AGI that continuously learns from your thinking. You can’t be replaced by something you own.",
 };
 
 type PageMetaInput = {

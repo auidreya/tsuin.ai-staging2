@@ -18,7 +18,7 @@ const DESCRIPTION =
   "A Tsuin closed beta tester compares the AI twin to ChatGPT 3.5 and GPT-4: it can't do tasks yet, but it asks the question you would ask yourself.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Testing an AI twin feels like ChatGPT 3.5 again | tsuin blog",
+  title: "Testing an AI twin feels like ChatGPT 3.5 again | Tsuin blog",
   description: DESCRIPTION,
   socialDescription:
     "Tsuin can't do tasks for me yet, the same way ChatGPT 3.5 couldn't. What it does is ask me the question I would ask myself.",

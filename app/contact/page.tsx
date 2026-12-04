@@ -9,10 +9,10 @@ import { ContactForm } from "./contact-form";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us | tsuin",
-  description: "Send the tsuin team a message. Questions, bugs, press, partnerships, or data requests.",
+  title: "Contact",
+  description: "Send the Tsuin team a message. Questions, bugs, press, partnerships, or data requests.",
   path: "/contact",
-  socialTitle: "Contact tsuin",
+  socialTitle: "Contact",
 });
 
 const DISCORD = SOCIAL_LINKS.find((l) => l.label === "Discord")?.href ?? "#";

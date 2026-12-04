@@ -11,12 +11,12 @@ import highfive from "@/images/shibasuke-scene-highfive.webp";
 import training from "@/images/shibasuke-scene-training.webp";
 import styles from "./page.module.css";
 
-const SOCIAL_TITLE = "About tsuin — the team building the Cognitive AI Twin";
+const SOCIAL_TITLE = "About Tsuin — the team building the Cognitive AI Twin";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About tsuin — the team building the Cognitive AI Twin | tsuin",
+  title: "About Us",
   description:
-    "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal pre-AGI that you own. Meet the founding team behind tsuin.",
+    "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal pre-AGI that you own. Meet the founding team behind Tsuin.",
   socialDescription:
     "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal pre-AGI that you own.",
   path: "/about",

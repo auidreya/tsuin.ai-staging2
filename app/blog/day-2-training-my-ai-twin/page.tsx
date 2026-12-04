@@ -18,7 +18,7 @@ const DESCRIPTION =
   "Day two of training an AI twin in the Tsuin closed beta: the bug behind “I don’t know”, and how explaining every correction exposed the flaws in my reasoning.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Day 2 training my AI twin: a closed beta log | tsuin blog",
+  title: "Day 2 training my AI twin: a closed beta log | Tsuin blog",
   description: DESCRIPTION,
   socialDescription: "Training my AI twin showed me my own reasoning is a mess. Day two of the Tsuin closed beta.",
   path: PATH,

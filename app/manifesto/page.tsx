@@ -7,12 +7,12 @@ import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 // og/twitter titles drop the " | tsuin" suffix that <title> carries.
-const SOCIAL_TITLE = "The tsuin Manifesto — AGI is near, and it should be yours";
+const SOCIAL_TITLE = "The Tsuin Manifesto — AGI is near, and it should be yours";
 
 export const metadata: Metadata = pageMetadata({
-  title: "The tsuin Manifesto — AGI is near, and it should be yours | tsuin",
+  title: "Manifesto",
   description:
-    "Why we believe AGI should be decentralised and personal: your twin trains on you, behaves like you, and belongs to you — not to a vendor. The tsuin manifesto.",
+    "Why we believe AGI should be decentralised and personal: your twin trains on you, behaves like you, and belongs to you — not to a vendor. The Tsuin manifesto.",
   socialDescription:
     "AGI is near. We believe it should be decentralised and personal — a twin that trains on you, behaves like you, and belongs to you.",
   path: "/manifesto",

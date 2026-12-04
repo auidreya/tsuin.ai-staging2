@@ -15,7 +15,7 @@ const DESCRIPTION =
   "Tsuin AI's journey through the Sunway iLabs and Cradle Deep Tech Ventures Lab, in photos: the launch, the build, the Startup ASEAN Summit and the pitch.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Sunway iLabs Deep Tech Ventures Lab journey | tsuin blog",
+  title: "Sunway iLabs Deep Tech Ventures Lab journey | Tsuin blog",
   description: DESCRIPTION,
   socialDescription:
     "One of 20 startups from 69, from launch to the stage. Tsuin AI's Deep Tech Ventures Lab journey, in photos.",

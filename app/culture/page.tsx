@@ -11,11 +11,11 @@ import styles from "./page.module.css";
 const SOCIAL_TITLE = "Tsuin Culture | The five principles we run on";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Tsuin Culture | The five principles we run on | tsuin",
+  title: "Culture",
   description:
-    "The five core principles we run on at tsuin: Bias for Action, Ownership, Dare to Be Different, Feedback Over Venting, and Vote to Unblock.",
+    "The five core principles we run on at Tsuin: Bias for Action, Ownership, Dare to Be Different, Feedback Over Venting, and Vote to Unblock.",
   socialDescription:
-    "Bias for Action, Ownership, Dare to Be Different, Feedback Over Venting, Vote to Unblock. How we decide, argue, and ship at tsuin.",
+    "Bias for Action, Ownership, Dare to Be Different, Feedback Over Venting, Vote to Unblock. How we decide, argue, and ship at Tsuin.",
   path: "/culture",
   socialTitle: SOCIAL_TITLE,
 });

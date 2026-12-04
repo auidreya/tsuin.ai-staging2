@@ -3,11 +3,11 @@ import { LegalDoc } from "@/components/legal/legal-doc";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Terms of Use | tsuin",
+  title: "Terms of Use",
   description:
-    "The terms for using the tsuin app and website: who can use it, what you own, acceptable use, pricing, and governing law.",
+    "The terms for using the Tsuin app and website: who can use it, what you own, acceptable use, pricing, and governing law.",
   path: "/terms",
-  socialTitle: "tsuin Terms of Use",
+  socialTitle: "Terms of Use",
 });
 
 export default function TermsPage() {

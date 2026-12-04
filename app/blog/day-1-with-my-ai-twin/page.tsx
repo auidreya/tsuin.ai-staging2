@@ -21,7 +21,7 @@ const DESCRIPTION =
   "A closed beta tester's first day training a Tsuin AI twin: why it kept saying it didn't know, a ? bug that lost answers, and why it needs about 1,000 examples.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Day 1 training an AI twin: a closed beta log | tsuin blog",
+  title: "Day 1 training an AI twin: a closed beta log | Tsuin blog",
   description: DESCRIPTION,
   socialDescription:
     "My twin said it didn't have enough from me to almost everything. A closed beta tester's honest first day with an AI twin.",

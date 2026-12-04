@@ -2,16 +2,16 @@ import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { HumanView } from "./_components/human-view";
 import { ThemeSwitch } from "./_components/theme-switch";
-import { ToteBagPopup } from "./_components/tote-bag-popup";
 import { TwinView } from "./_components/twin-view";
 
 export const metadata = pageMetadata({
-  title: "tsuin | Cognitive AI Twin",
+  // SEO: keep title 50–60 chars and description 120–160 chars.
+  title: "Cognitive AI Twin that continuously learns from you.",
   description:
-    "tsuin builds Cognitive AI Twin, a personal pre-AGI that captures your thought process and does continual learning. Tsuin Research is researching on personal AGI.",
+    "Tsuin (Japanese word for “Twin”) is a post-training AI research company on a mission to build personal AGI to scale human intelligence.",
   path: "/",
   socialDescription:
-    "A Cognitive AI Twin is a personal pre-AGI that learns your reasoning and runs on your machine. You bring the intelligence. You keep the asset.",
+    "Tsuin.ai | Cognitive AI Twin is a personal AGI that continuously learns from your thinking. You can't be replaced by something you own.",
 });
 
 // Design-tool prop from the legacy template (default true).
@@ -76,7 +76,7 @@ const SITE_GRAPH = {
       ],
       offers: {
         "@type": "Offer",
-        name: "Solo plan — open source, self-hosted",
+        name: "Solo plan — open source",
         price: "0",
         priceCurrency: "USD",
         availability: "https://schema.org/PreOrder",
@@ -112,7 +112,6 @@ export default function Page() {
       <JsonLd data={SITE_GRAPH} />
       <JsonLd data={VIDEO} />
       <ThemeSwitch human={<HumanView animateDemo={ANIMATE_DEMO} />} twin={<TwinView />} />
-      <ToteBagPopup />
     </>
   );
 }
