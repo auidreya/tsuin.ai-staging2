@@ -6,7 +6,7 @@ import { TwinView } from "./_components/twin-view";
 
 export const metadata = pageMetadata({
   // SEO: keep title 50–60 chars and description 120–160 chars.
-  title: "Cognitive AI Twin that continuously learns from you.",
+  title: "Tsuin | Cognitive AI Twin",
   description:
     "Tsuin (Japanese word for “Twin”) is a post-training AI research company on a mission to build personal AGI to scale human intelligence.",
   path: "/",

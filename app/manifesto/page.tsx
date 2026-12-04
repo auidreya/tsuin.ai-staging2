@@ -10,7 +10,7 @@ import styles from "./page.module.css";
 const SOCIAL_TITLE = "The Tsuin Manifesto — AGI is near, and it should be yours";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Manifesto",
+  title: "Tsuin Manifesto",
   description:
     "Why we believe AGI should be decentralised and personal: your twin trains on you, behaves like you, and belongs to you — not to a vendor. The Tsuin manifesto.",
   socialDescription:

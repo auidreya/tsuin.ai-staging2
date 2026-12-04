@@ -16,7 +16,7 @@ const SOCIAL_TITLE = "About Tsuin — the team building the Cognitive AI Twin";
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal pre-AGI that you own. Meet the founding team behind Tsuin.",
+    "Tsuin (双) (Japanese word for “Twin”) is a post-training AI research company on a mission to build personal AGI to scale human intelligence.",
   socialDescription:
     "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal pre-AGI that you own.",
   path: "/about",
