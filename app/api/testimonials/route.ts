@@ -20,6 +20,35 @@ const MAX_ANSWER = 1000;
 // supabase/testimonials.sql.
 const SURVEY_KEYS = ["q1_lost_knowhow", "q2_where_it_lives", "q3_ai_reexplain", "q4_tried", "q5_magic_wand"] as const;
 const BILLBOARD_LIMIT = 30;
+// Fetch extra rows so lines dropped by isWallWorthy don't thin the billboard.
+const BILLBOARD_FETCH = 120;
+
+// Words that, on their own, aren't a testimonial ("help", "test", "ok"...).
+const FILLER = new Set([
+  "a", "asdf", "asd", "help", "hello", "hi", "hey", "idk", "lol", "me", "na", "nil", "nill", "no", "none", "nope",
+  "nothing", "ok", "okay", "please", "pls", "qwerty", "test", "testing", "tsuin", "yes", "yo",
+  "無", "无", "沒有", "没有", "なし",
+]);
+
+// Automatic first pass on the public wall: drops punctuation-only lines, key
+// mashes and filler ("Help", "test", "無"). Short real praise ("Great", "很棒")
+// stays. Dropped rows stay in the database; staff can still hide anything
+// else by hand.
+function isWallWorthy(name: string, text: string) {
+  if (!/\p{L}/u.test(name)) return false;
+  const letters = text.match(/\p{L}/gu) ?? [];
+  // CJK packs a word into one character, so weight it like a short word.
+  const weight = letters.reduce((n, c) => n + (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(c) ? 3 : 1), 0);
+  if (weight < 4) return false;
+  // Mostly punctuation or digits ("!!!!!!a", "123456789x"). Emoji don't count against it.
+  const noise = text.match(/[\p{P}\p{N}]/gu)?.length ?? 0;
+  if (letters.length < noise) return false;
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
+  if (words.every((w) => FILLER.has(w))) return false;
+  // One or two letters repeated ("aaaaaaaa", "asasasas").
+  if (letters.length >= 4 && new Set(letters.map((c) => c.toLowerCase())).size <= 2) return false;
+  return true;
+}
 
 const SAVE_FAILED = "We couldn't save that just now. Please try again, or ask a tsuin staff member.";
 
@@ -57,14 +86,16 @@ export async function GET() {
   if (!db) return json(200, { testimonials: [] });
   try {
     const r = await fetch(
-      `${db.url}/rest/v1/testimonials?select=id,name,testimonial,created_at&hidden=is.false&testimonial=not.is.null&order=created_at.desc&limit=${BILLBOARD_LIMIT}`,
+      `${db.url}/rest/v1/testimonials?select=id,name,testimonial,created_at&hidden=is.false&testimonial=not.is.null&order=created_at.desc&limit=${BILLBOARD_FETCH}`,
       { headers: db.headers, cache: "no-store" },
     );
     if (!r.ok) {
       console.error("testimonials: supabase select failed", r.status, (await r.text().catch(() => "")).slice(0, 400));
       return json(200, { testimonials: [] });
     }
-    return json(200, { testimonials: await r.json() });
+    const rows = (await r.json()) as { name: string; testimonial: string }[];
+    const testimonials = rows.filter((t) => isWallWorthy(t.name, t.testimonial)).slice(0, BILLBOARD_LIMIT);
+    return json(200, { testimonials });
   } catch (err) {
     console.error("testimonials: unexpected failure on GET", err);
     return json(200, { testimonials: [] });

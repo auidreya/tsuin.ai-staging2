@@ -12,9 +12,9 @@ const SOCIAL_TITLE = "The Tsuin Manifesto — AGI is near, and it should be your
 export const metadata: Metadata = pageMetadata({
   title: "Tsuin Manifesto",
   description:
-    "Why we believe AGI should be decentralised and personal: your twin trains on you, behaves like you, and belongs to you — not to a vendor. The Tsuin manifesto.",
+    "Why we believe AGI should be personal: your twin trains on you, behaves like you, and belongs to you — not to a vendor. The Tsuin manifesto.",
   socialDescription:
-    "AGI is near. We believe it should be decentralised and personal — a twin that trains on you, behaves like you, and belongs to you.",
+    "AGI is near. We believe it should be personal — a twin that trains on you, behaves like you, and belongs to you.",
   path: "/manifesto",
   socialTitle: SOCIAL_TITLE,
 });
@@ -87,7 +87,7 @@ export default function ManifestoPage() {
             <p className={styles.statement}>We are building AGI the other way.</p>
 
             <p>
-              Cognitive AI Twin: a personal pre-AGI that captures your thinking and continuously learns from you, to
+              Cognitive AI Twin: a personal AGI that captures your thinking and continuously learns from you, to
               become more like you.
               <br />
               Not another AI agent, not another chatbot.
@@ -121,9 +121,9 @@ export default function ManifestoPage() {
             </p>
 
             <p>
-              Our solo plan - Twin model can be self-hosted on your machine.
+              Our Solo plan is open source and free to self-host on your machine.
               <br />
-              You buy it once. You own it.
+              No subscription. You own it.
             </p>
 
             <p className={styles.statement}>AGI won&apos;t be theirs. It will be yours.</p>

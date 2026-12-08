@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { JsonLd } from "@/components/json-ld";
 import { PaperTexture } from "@/components/paper-texture";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -7,6 +7,8 @@ import { SiteHeader } from "@/components/site/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { pageMetadata } from "@/lib/metadata";
+import audreyPhoto from "@/images/founder-audrey.webp";
+import davidPhoto from "@/images/founder-david.webp";
 import highfive from "@/images/shibasuke-scene-highfive.webp";
 import training from "@/images/shibasuke-scene-training.webp";
 import styles from "./page.module.css";
@@ -18,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Tsuin (双) (Japanese word for “Twin”) is a post-training AI research company on a mission to build personal AGI to scale human intelligence.",
   socialDescription:
-    "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal pre-AGI that you own.",
+    "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal AGI that you own.",
   path: "/about",
   socialTitle: SOCIAL_TITLE,
 });
@@ -40,6 +42,7 @@ const VIDEO_JSON_LD = {
 
 type Founder = {
   name: string;
+  photo: StaticImageData;
   badge: string;
   badgeTone: "human" | "twin";
   role: string;
@@ -51,21 +54,23 @@ type Founder = {
 const FOUNDERS: Founder[] = [
   {
     name: "Audrey Aui Yong",
+    photo: audreyPhoto,
     badge: "CEO",
     badgeTone: "human",
-    role: "CEO & CO-FOUNDER · Product",
+    role: "CEO & CO-FOUNDER",
     headline: "Built systems that last after she left the team, and grew up to 1000x users growth.",
     quote: "The best engineers who left the team. We lost the reasoning that got them there.",
-    cite: "— Audrey, on why she never got raised or promotion as a PM. Developer left, her project was stalled.",
+    cite: "— Audrey Aui Yong, TheMiniCEO YouTube & Chapter Lead of AI Salon Kuala Lumpur",
   },
   {
     name: "David Fu",
+    photo: davidPhoto,
     badge: "CAIO",
     badgeTone: "twin",
-    role: "CHIEF AI OFFICER & CO-FOUNDER · SOFTWARE & AI/ML ENGINEER",
+    role: "CHIEF AI OFFICER & CO-FOUNDER",
     headline: "Built web server similar to Node.JS two years before Node.JS was launched.",
     quote: "Doraemon is a form of AGI, why does this blue shiba twin looks like Doraemon with ears?",
-    cite: "— David, internal memo · jan '26",
+    cite: "— David Fu, ex-AOL and ex-Opera",
   },
 ];
 
@@ -73,13 +78,13 @@ const BELIEFS = [
   { num: "01", title: "AGI is near.", body: "We're just 1 or 2 breakthroughs away from AGI." },
   {
     num: "02",
-    title: "Decentralised AGI.",
-    body: "Human is a form of AGI, and we should own a personal pre-AGI.",
+    title: "Personal AGI.",
+    body: "Human is a form of AGI, and we should own a personal AGI.",
   },
   {
     num: "03",
-    title: "Your twin should behave like you.",
-    body: "Your Twin trains on you. It speaks only for you. It leaves with you.",
+    title: "Cognitive AI Twin.",
+    body: "Your Twin should behave like you, speak for you and protect your job against other generic AI agents that will someday replace you.",
   },
 ];
 
@@ -98,7 +103,7 @@ export default function AboutPage() {
                 <h1 className={styles.heroTitle}>
                   We are building Cognitive AI Twin that capture our thought process.
                 </h1>
-                <p className={styles.heroLead}>Our objective is&nbsp;to build a personal pre-AGI that you own.</p>
+                <p className={styles.heroLead}>Our objective is&nbsp;to build a personal AGI that you own.</p>
               </div>
               <Image
                 src={highfive}
@@ -114,12 +119,8 @@ export default function AboutPage() {
         <section className={styles.section}>
           <div className={styles.prose}>
             <p>
-              We are not another AI coding agents or AI tools. We are building the part of you that fades when the
-              codebase grows past what one head can hold — and bringing it back to you.
-            </p>
-            <p>
-              Tsuin (双) means twin in Japanese. A second brain that remembers what you decided, why you decided it,
-              and what you&apos;d say if the same question came again. Not your replacement. Your continuity.
+              Tsuin (双), named after the Japanese word for Twin, is a post-training AI research company on a mission to
+              build personal AGI to scale human intelligence.
             </p>
           </div>
         </section>
@@ -137,7 +138,15 @@ export default function AboutPage() {
                     <span className={styles.founderName}>{f.name}</span>
                     <span className={f.badgeTone === "human" ? styles.badgeHuman : styles.badgeTwin}>{f.badge}</span>
                   </div>
-                  <div className={styles.portrait} aria-hidden="true" />
+                  <div className={styles.portrait}>
+                    <Image
+                      src={f.photo}
+                      alt={f.name}
+                      fill
+                      sizes="(max-width: 720px) calc(100vw - 32px), 600px"
+                      className={styles.portraitImg}
+                    />
+                  </div>
                   <div className={styles.founderBody}>
                     <p className={styles.founderRole}>{f.role}</p>
                     <p className={styles.founderHeadline}>{f.headline}</p>
@@ -183,7 +192,7 @@ export default function AboutPage() {
               <div className={styles.ctaCopy}>
                 <h2 className={styles.ctaTitle}>Train your Twin with us.</h2>
                 <p className={styles.ctaLead}>
-                  We&apos;re gathering our Technical Advisory Board. <br />A small group. High signal.
+                  We&apos;re gathering our Technical Advisory Board.
                 </p>
                 <div className={styles.ctaButtons}>
                   <ButtonLink href="/#waitlist" size="lg">

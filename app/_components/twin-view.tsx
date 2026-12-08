@@ -15,19 +15,8 @@ const SPEC: Row[] = [
   { key: "runs on", value: "hosting locally", wrap: true },
   { key: "data storage", value: "with your twin", wrap: true },
   { key: "licence", value: "your name", wrap: false },
-  {
-    key: "min. requirements",
-    value: (
-      <>
-        16GB GPU VRAM (NVIDIA)
-        <br />
-        16GB CPU RAM
-        <br />
-        32GB available storage
-      </>
-    ),
-    wrap: false,
-  },
+  { key: "platforms", value: "macOS & Linux", wrap: false },
+  { key: "min. requirements", value: "full specs coming soon", wrap: false },
 ];
 
 const OWN = [
@@ -48,12 +37,16 @@ const PRICE: Row[] = [
     key: "solo plan",
     value: (
       <>
-        open source <span className={styles.muted}>— runs on your machine, no subscription</span>
+        open source <span className={styles.muted}>— the full model, free to inspect and build on</span>
       </>
     ),
     wrap: true,
   },
-  { key: "terms", value: "solo plan runs on your own machine · launching on steam", wrap: true },
+  {
+    key: "terms",
+    value: "free to self-host, no subscription · macOS & linux · no windows build yet (ask claude to vibe code one)",
+    wrap: true,
+  },
 ];
 
 function KeyValues({ rows }: { rows: Row[] }) {
@@ -74,7 +67,7 @@ export function TwinView() {
     <main className={styles.twin}>
       <div className={styles.term}>
         <div className={styles.muted}>
-          tsuin twin model shibasuke 1.0 (シバスケ) · local · running on 16GB GPU VRAM (NVIDIA)
+          tsuin twin model shibasuke 1.0 (シバスケ) · local · open source · macOS & linux
         </div>
 
         <div>
@@ -152,7 +145,7 @@ export function TwinView() {
         </div>
 
         <div className={styles.twinFoot}>
-          tsuin.ai · launching on Steam soon · switch to the human&apos;s side any time
+          tsuin.ai · open source, launching soon · switch to the human&apos;s side any time
         </div>
       </div>
     </main>

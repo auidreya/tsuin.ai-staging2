@@ -27,7 +27,7 @@ const SITE_GRAPH = {
       alternateName: ["tsuin", "tsuin.ai", "ツイン"],
       url: "https://www.tsuin.ai/",
       description:
-        "tsuin builds the Cognitive AI Twin: a personal pre-AGI that captures your thinking and continuously learns from you, to become more like you.",
+        "tsuin builds the Cognitive AI Twin: a personal AGI that captures your thinking and continuously learns from you, to become more like you.",
       sameAs: [
         "https://www.linkedin.com/company/tsuin-ai",
         "https://discord.gg/5DyMNFum44",
@@ -48,9 +48,9 @@ const SITE_GRAPH = {
       "@type": "DefinedTerm",
       "@id": "https://www.tsuin.ai/#cognitive-ai-twin",
       name: "Cognitive AI Twin",
-      alternateName: ["AI twin", "personal digital clone", "personal pre-AGI"],
+      alternateName: ["AI twin", "personal digital clone", "personal AGI"],
       description:
-        "A Cognitive AI Twin is a personal pre-AGI that captures an individual's reasoning and continuously learns from their own corrections, rather than a shared model trained on everyone. It runs locally, stores its reasoning where its owner can read it, and is owned outright rather than rented.",
+        "A Cognitive AI Twin is a personal AGI that captures an individual's reasoning and continuously learns from their own corrections, rather than a shared model trained on everyone. It runs locally, stores its reasoning where its owner can read it, and is owned outright rather than rented.",
       inDefinedTermSet: {
         "@type": "DefinedTermSet",
         name: "tsuin glossary",
@@ -64,7 +64,7 @@ const SITE_GRAPH = {
       alternateName: "tsuin Cognitive AI Twin",
       applicationCategory: "DeveloperApplication",
       applicationSubCategory: "Cognitive AI Twin",
-      operatingSystem: "Windows, macOS",
+      operatingSystem: "macOS, Linux",
       author: { "@id": "https://www.tsuin.ai/#organization" },
       publisher: { "@id": "https://www.tsuin.ai/#organization" },
       about: { "@id": "https://www.tsuin.ai/#cognitive-ai-twin" },

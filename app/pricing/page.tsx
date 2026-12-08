@@ -42,13 +42,12 @@ const PLANS: readonly Plan[] = [
     badgeTone: "human",
     tagline: "Your twin, on your machine.",
     features: [
+      { text: "Open source: the full model, free to inspect and build on" },
+      { text: "Free to self-host on your machine, no subscription" },
       { text: "One twin, trained only by you" },
-      {
-        text: "Host Twin model locally",
-        requirements: ["16GB GPU VRAM (NVIDIA)", "16GB CPU RAM", "32GB available storage"],
-      },
       { text: "Software Engineer Skill" },
-      { text: "Available on Windows/MacOS on Steam" },
+      { text: "macOS & Linux (no Windows build yet)" },
+      { text: "Full system requirements coming soon" },
       { text: "First 100 users at launch: a seat on our Technical Advisory Board, plus early-supporter merch" },
     ],
     cta: { label: "Join the waitlist", href: "/#waitlist" },
@@ -98,12 +97,12 @@ const FAQS: readonly { question: string; answer: string }[] = [
   {
     question: "Is Solo really free?",
     answer:
-      "Yes. Solo is open source and self-hosted: the twin model runs on your own machine, so there is no licence fee and no subscription. You only pay if you choose a Pro or Pro Max subscription.",
+      "Yes. Solo is open source: the full model is free to inspect, build on and self-host on your own machine. There is no licence fee and no subscription. You only pay if you choose a Pro or Pro Max subscription.",
   },
   {
-    question: "Why is Solo distributed on Steam?",
+    question: "Which operating systems does Solo run on?",
     answer:
-      "Steam handles distribution and automatic updates for Solo on Windows and macOS, so you always have the latest version. Just search 'Tsuin' on Steam to find it.",
+      "macOS and Linux. There is no Windows build yet, but Solo is open source, so you can get Claude to vibe code a Windows version for you. We'll publish the full system requirements soon.",
   },
   {
     question: "How does the AI Twin learn? Do I need to write prompts or do anything special?",

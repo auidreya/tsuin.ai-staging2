@@ -95,8 +95,8 @@ export function WaitlistForm() {
         <div>
           <p className={styles.sentTitle}>You&apos;re on the list.</p>
           <p className={`${styles.caption} ${styles.sentText}`}>
-            We wrote down {sentEmail}. One mail when your twin is ready to train — and the Solo pre-order is there any
-            time you change your mind.
+            We wrote down {sentEmail}. One mail when your twin is ready to train — Solo is open source and free to
+            self-host.
           </p>
         </div>
       </div>
@@ -113,7 +113,7 @@ export function WaitlistForm() {
       }}
       noValidate
     >
-      <p className={`${styles.eyebrow} ${styles.eyebrowMuted} ${styles.formHead}`}>JOIN THE WAITLIST</p>
+      <p className={`${styles.eyebrow} ${styles.eyebrowMuted} ${styles.formHead}`}>GET EARLY ACCESS</p>
       <div className={styles.field}>
         <Label htmlFor="wl-name">Name</Label>
         <Input
@@ -174,7 +174,7 @@ export function WaitlistForm() {
         </p>
       ) : null}
       <div className={styles.submitRow}>
-        <Button type="submit" variant="outline">
+        <Button type="submit" size="lg">
           {sending ? "Joining…" : "Join the waitlist"}
         </Button>
       </div>

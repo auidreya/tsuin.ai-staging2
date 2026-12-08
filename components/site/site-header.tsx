@@ -14,7 +14,12 @@ export function SiteHeader() {
         </div>
       }
       nav={<NavLinks />}
-      cta={<ButtonLink href="/#waitlist">Join waitlist</ButtonLink>}
+      // Outline so it never competes with a page's own primary button.
+      cta={
+        <ButtonLink href="/#waitlist" variant="outline">
+          Join waitlist
+        </ButtonLink>
+      }
     />
   );
 }

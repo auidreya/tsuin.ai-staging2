@@ -178,6 +178,14 @@
   height: clamp(200px, 55vw, 260px);
   border-bottom: 1px solid var(--rule);
   background: rgba(127, 127, 127, 0.08);
+  overflow: hidden;
+}
+
+/* Photos are cropped wider than the slot, with faces at matching size and eye
+   level, so cover only trims the sides and the heads stay the same size. */
+.portraitImg {
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 
 .founderBody {
