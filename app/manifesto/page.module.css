@@ -230,3 +230,15 @@
   margin: 30px 0 0;
   letter-spacing: var(--tracking-twin);
 }
+
+/* In-text links (to /research) */
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.inlineLink:hover {
+  color: var(--human-ink);
+}

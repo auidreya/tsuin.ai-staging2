@@ -224,6 +224,23 @@
   margin: 0 0 44px;
 }
 
+.researchLink {
+  margin: 16px 0 0;
+  font-family: var(--font-human);
+  font-size: var(--human-body, 17px);
+}
+
+.researchLink a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.researchLink a:hover {
+  color: var(--human-ink);
+}
+
 .chat {
   margin: 0;
   max-width: 820px;

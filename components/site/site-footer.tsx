@@ -31,7 +31,8 @@ export function SiteFooter() {
         <div className={styles.brand}>
           <Logo height={20} />
           <span className={styles.tagline}>
-            Cognitive AI Twin captures your thinking and continuously learns from you, to become more like you.
+            A continual learning startup building personal AGI. Your Cognitive AI Twin captures your thinking and keeps
+            learning from you, to become more like you.
           </span>
         </div>
         <div>

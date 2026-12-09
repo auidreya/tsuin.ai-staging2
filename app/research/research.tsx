@@ -8,12 +8,13 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
-import { RESEARCH, RESEARCH_DESCRIPTION, researchJsonLd } from "@/lib/research";
+import { RESEARCH, RESEARCH_DESCRIPTION, RESEARCH_FAQ, researchJsonLd } from "@/lib/research";
 
 const post = RESEARCH;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Research",
+  // SEO: the page targets "continual learning"; keep the keyword at the front.
+  title: "Continual Learning for Cognitive AI Twins | Tsuin Research",
   description: RESEARCH_DESCRIPTION,
   socialDescription:
     "What it takes to teach a twin a second thing without erasing the first: the trade we measured, the 8% mix that fixed it, and the one number between us and a real result.",
@@ -55,8 +56,10 @@ export default function ResearchPage() {
               thing without wiping out the first is the hard part.
             </p>
             <p>
-              Researchers call this continual learning. For us it&rsquo;s simply the problem standing between a demo and
-              a twin that actually grows with you. Here&rsquo;s what we measured, what broke, and what finally worked.
+              Researchers call this continual learning: training a model on new data over time without losing what it
+              already knows. When new training erases old skills, it&rsquo;s called catastrophic forgetting. For us
+              it&rsquo;s simply the problem standing between a demo and a twin that actually grows with you. Here&rsquo;s
+              what we measured, what broke, and what finally worked.
             </p>
 
             <h2 className={styles.h2}>The loop that has to close</h2>
@@ -137,6 +140,18 @@ export default function ResearchPage() {
               <li>Our smallest GPU can&rsquo;t fit the context we need (1,462 tokens against 1,024)</li>
               <li>We can predict the voice-versus-judgement trade, but we can&rsquo;t yet explain why it happens</li>
             </ul>
+
+            <h2 id="faq" className={styles.h2}>
+              Continual learning, in short
+            </h2>
+            <dl className={styles.faq}>
+              {RESEARCH_FAQ.map(({ q, a }) => (
+                <div key={q}>
+                  <dt>{q}</dt>
+                  <dd>{a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <SeriesNav heading="From the closed beta" />

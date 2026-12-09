@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PaperTexture } from "@/components/paper-texture";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -21,8 +22,8 @@ export const metadata: Metadata = pageMetadata({
 
 type RoadStatus = { kind: "done" | "next" | "goal"; label: string };
 
-const ROAD: { step: string; title: string; status: RoadStatus }[] = [
-  { step: "01", title: "Continual learning", status: { kind: "done", label: "We have this" } },
+const ROAD: { step: string; title: string; href?: string; status: RoadStatus }[] = [
+  { step: "01", title: "Continual learning", href: "/research", status: { kind: "done", label: "We have this" } },
   { step: "02", title: "Recursive self-improvement", status: { kind: "next", label: "Next" } },
   { step: "03", title: "Then AGI", status: { kind: "goal", label: "Yours. It behaves like you." } },
 ];
@@ -105,7 +106,15 @@ export default function ManifestoPage() {
               {ROAD.map((r) => (
                 <li key={r.step} className={styles.roadRow}>
                   <span className={styles.roadStep}>{r.step}</span>
-                  <span className={styles.roadTitle}>{r.title}</span>
+                  <span className={styles.roadTitle}>
+                    {r.href ? (
+                      <Link href={r.href} className={styles.inlineLink}>
+                        {r.title}
+                      </Link>
+                    ) : (
+                      r.title
+                    )}
+                  </span>
                   <StatusBadge status={r.status} />
                 </li>
               ))}
@@ -117,7 +126,11 @@ export default function ManifestoPage() {
               One problem still stands in the way: catastrophic forgetting — a model forgets what it learned when it
               learns something new.
               <br />
-              That is the type of research we do.
+              That is the type of{" "}
+              <Link href="/research" className={styles.inlineLink}>
+                research we do
+              </Link>
+              .
             </p>
 
             <p>

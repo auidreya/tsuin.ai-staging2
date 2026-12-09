@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { ORGANIZATION } from "@/lib/organization";
 import { HumanView } from "./_components/human-view";
 import { ThemeSwitch } from "./_components/theme-switch";
 import { TwinView } from "./_components/twin-view";
@@ -8,7 +9,7 @@ export const metadata = pageMetadata({
   // SEO: keep title 50–60 chars and description 120–160 chars.
   title: "Tsuin | Cognitive AI Twin",
   description:
-    "Tsuin (Japanese word for “Twin”) is a post-training AI research company on a mission to build personal AGI to scale human intelligence.",
+    "Tsuin is a continual learning startup building personal AGI: a Cognitive AI Twin that keeps learning from your corrections without forgetting.",
   path: "/",
   socialDescription:
     "Tsuin.ai | Cognitive AI Twin is a personal AGI that continuously learns from your thinking. You can't be replaced by something you own.",
@@ -20,21 +21,7 @@ const ANIMATE_DEMO = true;
 const SITE_GRAPH = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.tsuin.ai/#organization",
-      name: "Tsuin AI Sdn Bhd",
-      alternateName: ["tsuin", "tsuin.ai", "ツイン"],
-      url: "https://www.tsuin.ai/",
-      description:
-        "tsuin builds the Cognitive AI Twin: a personal AGI that captures your thinking and continuously learns from you, to become more like you.",
-      sameAs: [
-        "https://www.linkedin.com/company/tsuin-ai",
-        "https://discord.gg/5DyMNFum44",
-        "https://www.instagram.com/tsuin.ai/",
-        "https://www.reddit.com/r/Tsuin/",
-      ],
-    },
+    ORGANIZATION,
     {
       "@type": "WebSite",
       "@id": "https://www.tsuin.ai/#website",

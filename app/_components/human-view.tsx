@@ -116,6 +116,9 @@ export function HumanView({ animateDemo = true }: { animateDemo?: boolean }) {
                 A Cognitive AI Twin is a personal AGI that learns your reasoning from your own corrections. Only you
                 can train it. And when it hasn&apos;t learned something from you yet, it says so instead of guessing.
               </p>
+              <p className={styles.researchLink}>
+                <Link href="/research">Read our continual learning research</Link>
+              </p>
             </div>
             <div className={styles.chat}>
               <div className={styles.chatBar}>

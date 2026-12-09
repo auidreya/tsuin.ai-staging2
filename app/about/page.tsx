@@ -6,7 +6,10 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { YouTubeEmbed } from "@/components/youtube-embed";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
+import { COMPANY_FACTS, COMPANY_SUMMARY, ORGANIZATION } from "@/lib/organization";
+import { SITE_URL } from "@/lib/site";
 import audreyPhoto from "@/images/founder-audrey.webp";
 import davidPhoto from "@/images/founder-david.webp";
 import highfive from "@/images/shibasuke-scene-highfive.webp";
@@ -16,14 +19,26 @@ import styles from "./page.module.css";
 const SOCIAL_TITLE = "About Tsuin — the team building the Cognitive AI Twin";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Tsuin | Continual Learning AI Startup",
   description:
-    "Tsuin (双) (Japanese word for “Twin”) is a post-training AI research company on a mission to build personal AGI to scale human intelligence.",
+    "Tsuin is a continual learning AI startup from Kuala Lumpur building personal AGI: a Cognitive AI Twin that keeps learning from one person.",
   socialDescription:
     "We are building a Cognitive AI Twin that captures your thought process. Our objective is to build a personal AGI that you own.",
   path: "/about",
   socialTitle: SOCIAL_TITLE,
 });
+
+// AboutPage whose main entity is the company, so search engines and AI answers
+// can read the facts below as facts about Tsuin.
+const ABOUT_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${SITE_URL}/about#page`,
+  url: `${SITE_URL}/about`,
+  name: "About Tsuin",
+  description: COMPANY_SUMMARY,
+  mainEntity: ORGANIZATION,
+};
 
 const VIDEO_JSON_LD = {
   "@context": "https://schema.org",
@@ -91,6 +106,7 @@ const BELIEFS = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={ABOUT_JSON_LD} />
       <JsonLd data={VIDEO_JSON_LD} />
       <SiteHeader />
       <main className={styles.main}>
@@ -122,6 +138,28 @@ export default function AboutPage() {
               Tsuin (双), named after the Japanese word for Twin, is a post-training AI research company on a mission to
               build personal AGI to scale human intelligence.
             </p>
+            <p>{COMPANY_SUMMARY}</p>
+          </div>
+          <div className={styles.facts}>
+            <h2 className={styles.factsTitle}>Tsuin at a glance</h2>
+            <dl className={styles.factsList}>
+              {COMPANY_FACTS.map((f) => (
+                <div key={f.label} className={styles.factRow}>
+                  <dt>{f.label}</dt>
+                  <dd>
+                    {f.value}
+                    {f.href ? (
+                      <>
+                        {" "}
+                        <Link href={f.href} className={styles.factLink}>
+                          Read more
+                        </Link>
+                      </>
+                    ) : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
