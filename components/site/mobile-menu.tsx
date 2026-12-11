@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { NAV_LINKS } from "@/lib/site";
+import { GITHUB_URL, NAV_LINKS } from "@/lib/site";
+import { GitHubMark } from "./github-mark";
 import styles from "./site-header.module.css";
 
 const MENU_ID = "mobile-menu";
@@ -43,6 +44,10 @@ export function MobileMenuPanel({ onNavigate }: { onNavigate: () => void }) {
           {label}
         </Link>
       ))}
+      <a href={GITHUB_URL} className={styles.github} onClick={onNavigate}>
+        <GitHubMark />
+        GitHub
+      </a>
       <Link href="/#waitlist" onClick={onNavigate}>
         Join the waitlist
       </Link>

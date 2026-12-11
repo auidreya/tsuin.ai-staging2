@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/lib/site";
+import { GITHUB_URL, NAV_LINKS } from "@/lib/site";
+import { GitHubMark } from "./github-mark";
 import styles from "./site-header.module.css";
 
 export function NavLinks() {
@@ -19,6 +20,10 @@ export function NavLinks() {
           {label}
         </Link>
       ))}
+      <a href={GITHUB_URL} className={`${styles.navLink} ${styles.github}`}>
+        <GitHubMark />
+        GitHub
+      </a>
     </nav>
   );
 }

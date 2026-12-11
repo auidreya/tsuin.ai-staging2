@@ -170,6 +170,23 @@
   background: var(--twin);
 }
 
+.steps {
+  margin: 8px 0 20px;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 10px;
+}
+
+.steps li {
+  padding-left: 4px;
+  line-height: 1.5;
+}
+
+.steps li::marker {
+  font-family: var(--font-twin);
+  color: var(--twin);
+}
+
 /* Me / Twin dialogue */
 
 .dialogue {

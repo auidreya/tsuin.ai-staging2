@@ -52,6 +52,12 @@
   color: var(--ink-muted);
 }
 
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .navLink[aria-current="page"] {
   color: var(--human-ink);
 }

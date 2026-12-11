@@ -36,6 +36,20 @@ export const BLOG_AUTHORS: Record<string, BlogAuthor> = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "rlpf-reinforcement-learning-from-personal-feedback",
+    title: "RLPF: how a Cognitive AI Twin keeps learning from one person",
+    date: "Dec 11, 2026",
+    isoDate: "2026-12-11",
+    author: "Audrey Aui Yong",
+    authorRole: "Founder & CEO, Tsuin AI",
+    readingTime: "5 min read",
+    dek: "RLPF, created by our Chief AI Officer David Fu, is how our Cognitive AI Twin learns from your corrections without forgetting. Shibasuke 1.0 goes open source on 12.12.",
+    image: {
+      url: "/assets/og-cover-v3.png",
+      alt: "Tsuin: Train your twin. Cognitive AI Twin is a personal AGI that continuously learns from your thinking.",
+    },
+  },
+  {
     slug: "my-ai-twin-learned-my-voice",
     title: "The strangest thing my AI twin did wasn’t a bug",
     date: "Nov 3, 2026",

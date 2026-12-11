@@ -4,6 +4,8 @@ export const SITE_NAME = "tsuin";
 // Every Stripe link on the site is the same product: Solo, one-time.
 export const STRIPE_PREORDER_URL = "https://buy.stripe.com/bJe8wR1ORgxQcqF6jl5Vu02";
 
+export const GITHUB_URL = "https://github.com/Tsuin-AI/shibasuke";
+
 export const CONTACT_EMAIL = "hello@tsuin.ai";
 
 export const SOCIAL_LINKS = [
