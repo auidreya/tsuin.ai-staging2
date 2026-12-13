@@ -76,15 +76,15 @@ const SITE_GRAPH = {
 const VIDEO = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "@id": "https://www.tsuin.ai/#video-xVtx0rVtQNI",
-  name: "AI Digital Twin Prototype: The Only AI Assistant You'll Ever Need.",
+  "@id": "https://www.tsuin.ai/#video-v9wmzJYCrhc",
+  name: "Personal AGI that aligns with you",
   description:
-    "In this Prototype Demo by CEO of Tsuin.ai, we explore an intense emergency scenario in which the CEO of Tsuin.ai, Audrey Aui Yong asked her Digital Twin, Ada to step in to resolve a critical issue during a live deployment. When a sudden code update causes legacy systems to break down, the AI Twin identifies the root cause and guides the team to fix the problem in record time, saving millions in revenue and customer trust.",
-  thumbnailUrl: ["https://i.ytimg.com/vi/xVtx0rVtQNI/maxresdefault.jpg"],
-  uploadDate: "2024-11-26",
-  duration: "PT2M56S",
-  embedUrl: "https://www.youtube-nocookie.com/embed/xVtx0rVtQNI",
-  contentUrl: "https://www.youtube.com/watch?v=xVtx0rVtQNI",
+    "The 12.12 launch of Shibasuke 1.0, the first open source Cognitive AI Twin from Tsuin.ai. It learns how you reason from your own corrections with Reinforcement Learning from Personal Feedback (RLPF), and runs on your own machine with SmolLM3 3B or Mistral 7B.",
+  thumbnailUrl: ["https://i.ytimg.com/vi/v9wmzJYCrhc/maxresdefault.jpg"],
+  uploadDate: "2026-12-12T04:15:06-08:00",
+  duration: "PT6M59S",
+  embedUrl: "https://www.youtube-nocookie.com/embed/v9wmzJYCrhc",
+  contentUrl: "https://www.youtube.com/watch?v=v9wmzJYCrhc",
   publisher: {
     "@id": "https://www.tsuin.ai/#organization",
   },

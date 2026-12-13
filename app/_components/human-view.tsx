@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { YouTubeEmbed } from "@/components/youtube-embed";
+import { GITHUB_URL } from "@/lib/site";
 import deskWithTwin from "@/images/scene-desk-with-twin.webp";
 import humanHead from "@/images/shibasuke-human-head.webp";
 import highfive from "@/images/shibasuke-scene-highfive.webp";
@@ -68,8 +69,8 @@ export function HumanView({ animateDemo = true }: { animateDemo?: boolean }) {
                 </p>
                 <p className={`${styles.lead} ${styles.heroLeadLast}`}>Not an asset to train big AI models.</p>
                 <div className={styles.ctaRow}>
-                  <ButtonLink href="#waitlist" size="lg">
-                    Join the waitlist
+                  <ButtonLink href={GITHUB_URL} size="lg">
+                    Try it on GitHub
                   </ButtonLink>
                   <span className={styles.caption}>
                     <Link href="/manifesto" className={styles.manifestoLink}>
@@ -98,12 +99,9 @@ export function HumanView({ animateDemo = true }: { animateDemo?: boolean }) {
 
         <section className={`${styles.section} ${styles.video}`}>
           <div className={styles.container}>
-            <p className={`${styles.eyebrow} ${styles.eyebrowHuman}`}>Watch · Prototype</p>
+            <p className={`${styles.eyebrow} ${styles.eyebrowHuman}`}>Watch · 12.12 Launch</p>
             <h2 className={styles.videoTitle}>See your twin at work.</h2>
-            <YouTubeEmbed
-              id="xVtx0rVtQNI"
-              title="AI Digital Twin Prototype: The Only AI Assistant You'll Ever Need."
-            />
+            <YouTubeEmbed id="v9wmzJYCrhc" title="Personal AGI that aligns with you" />
           </div>
         </section>
 
