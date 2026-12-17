@@ -11,15 +11,20 @@ function Frame({
   caption,
   note,
   legend,
+  tag,
 }: {
   children: React.ReactNode;
   caption: string;
   note?: string;
   legend?: React.ReactNode;
+  tag?: string;
 }) {
   return (
     <figure className={styles.figure}>
-      <div className={styles.frame}>{children}</div>
+      <div className={styles.frame}>
+        {tag ? <p className={styles.tag}>{tag}</p> : null}
+        {children}
+      </div>
       {legend ? <div className={styles.legend}>{legend}</div> : null}
       <figcaption className={styles.caption}>{caption}</figcaption>
       {note ? <p className={styles.note}>{note}</p> : null}
@@ -32,12 +37,53 @@ function Frame({
    old one. Built from HTML boxes, not SVG text, so each label wraps inside its
    box at any width. Four across on wide screens, stacked on narrow ones. */
 
-const LOOP_STEPS = [
+type LoopStep = { step: string; label: string; sub?: string; accent?: boolean };
+
+const LOOP_STEPS: LoopStep[] = [
   { step: "01", label: "You work" },
   { step: "02", label: "The twin guesses what you meant" },
   { step: "03", label: "You correct it with your real reasoning" },
   { step: "04", label: "A small training update", accent: true },
 ];
+
+/* Four boxes in a row with a dashed return path from the last back to the first.
+   Shared by the October loop and the Part 2 RLPF loop. */
+function LoopDiagram({ steps, repeat }: { steps: LoopStep[]; repeat: string }) {
+  return (
+    <div className={styles.loop}>
+      <ol className={styles.loopSteps}>
+        {steps.map((s) => (
+          <li key={s.step} className={`${styles.loopStep} ${s.accent ? styles.loopStepAccent : ""}`}>
+            <span className={styles.loopNo}>{s.step}</span>
+            <span className={styles.loopLabel}>{s.label}</span>
+            {s.sub ? <span className={styles.loopSub}>{s.sub}</span> : null}
+          </li>
+        ))}
+      </ol>
+
+      {/* Return arrow from the last step back to the first. Decorative: the label says it. */}
+      <div className={styles.loopReturnWrap} aria-hidden="true">
+        <span className={styles.loopReturnHead} />
+        <svg className={styles.loopReturn} viewBox="0 0 100 40" preserveAspectRatio="none">
+          <path
+            d="M 87.5 2 C 87.5 38, 12.5 38, 12.5 4"
+            fill="none"
+            stroke="var(--ink-muted)"
+            strokeWidth={1}
+            strokeDasharray="4 4"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+      <p className={styles.loopRepeat}>
+        <span className={styles.loopRepeatIcon} aria-hidden="true">
+          ↺
+        </span>
+        {repeat}
+      </p>
+    </div>
+  );
+}
 
 export function LoopFigure() {
   return (
@@ -45,37 +91,7 @@ export function LoopFigure() {
       caption="The twin's learning loop, from our October 2026 research review."
       note="Step 04 lands on a model that already carries yesterday's update. If the new lesson quietly erases the old one, the twin is changing, not learning."
     >
-      <div className={styles.loop}>
-        <ol className={styles.loopSteps}>
-          {LOOP_STEPS.map((s) => (
-            <li key={s.step} className={`${styles.loopStep} ${s.accent ? styles.loopStepAccent : ""}`}>
-              <span className={styles.loopNo}>{s.step}</span>
-              <span className={styles.loopLabel}>{s.label}</span>
-            </li>
-          ))}
-        </ol>
-
-        {/* Return arrow from step 04 back to step 01. Decorative: the label says it. */}
-        <div className={styles.loopReturnWrap} aria-hidden="true">
-          <span className={styles.loopReturnHead} />
-          <svg className={styles.loopReturn} viewBox="0 0 100 40" preserveAspectRatio="none">
-            <path
-              d="M 87.5 2 C 87.5 38, 12.5 38, 12.5 4"
-              fill="none"
-              stroke="var(--ink-muted)"
-              strokeWidth={1}
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-        </div>
-        <p className={styles.loopRepeat}>
-          <span className={styles.loopRepeatIcon} aria-hidden="true">
-            ↺
-          </span>
-          repeats, on yesterday&apos;s model
-        </p>
-      </div>
+      <LoopDiagram steps={LOOP_STEPS} repeat="repeats, on yesterday's model" />
     </Frame>
   );
 }
@@ -357,6 +373,81 @@ export function RecipeFigure() {
             </li>
           ))}
         </ol>
+      </div>
+    </Frame>
+  );
+}
+
+/* ---------------------------------------------------------------- Figure 5 --
+   Part 2: the RLPF loop on a developer's commits. Same boxes as Figure 1, with
+   the retrain step as the accent. */
+
+const RLPF_STEPS: LoopStep[] = [
+  { step: "COMMIT", label: "You commit", sub: "message + diff" },
+  { step: "HYPOTHESIS", label: "The twin guesses your intent" },
+  { step: "FEEDBACK", label: "You correct it" },
+  { step: "RETRAIN", label: "RLPF updates the adapter", accent: true },
+];
+
+export function RlpfLoopFigure() {
+  return (
+    <Frame
+      tag="Use case: a developer's twin"
+      caption="The RLPF loop applied to a developer's work, from our December 2026 technical report."
+      note="A commit prompts the twin to guess your intent, you correct it, and RLPF trains the adapter on that correction. The improvement builds up in the twin, one commit at a time."
+    >
+      <LoopDiagram steps={RLPF_STEPS} repeat="each cycle, the next guess is sharper" />
+    </Frame>
+  );
+}
+
+/* ---------------------------------------------------------------- Figure 6 --
+   Part 2: where voice sits in the 36-layer network, drawn like the technical
+   report's figure: a vertical depth column, layer 0 at the top, voice band
+   labelled on the left, training band on the right. Positions follow the
+   report's SVG (column 280 high: voice 64 to 152, training 96 to 120).
+   HTML labels, so the text stays readable and wraps on a phone. */
+
+const pct = (y: number) => `${(y / 280) * 100}%`;
+
+export function VoiceDepthFigure() {
+  return (
+    <Frame caption="Capabilities sit at specific depths. Voice concentrates in layers 8–19, peaking at 9; training the adapter at layers 12–15 recovers 98.8% of the full-depth effect at matched capacity, while leaving tool-calling — which anti-correlates with voice across depth, r = −0.90 — intact. Narrowing by module type instead of by depth did nothing.">
+      <div
+        className={styles.vdepth}
+        role="img"
+        aria-label="A depth bar for the 36-layer network, layer 0 at top to layer 35 at bottom. The developer's voice occupies layers 8 to 19, peaking at layer 9. The training band at layers 12 to 15 recovers 98.8 percent of the full-depth effect at matched capacity. Voice and tool-calling anti-correlate across depth."
+      >
+        <div className={styles.vdSide} aria-hidden="true">
+          <span className={`${styles.vdTick} ${styles.vdTickTop}`}>
+            0
+          </span>
+          <span className={`${styles.vdTick} ${styles.vdTickBottom}`}>
+            35
+          </span>
+          <span className={`${styles.vdLabel} ${styles.vdLabelLeft}`} style={{ top: pct(80) }}>
+            <span className={styles.vdLabelText}>
+              <strong>Voice — layers 8–19</strong>
+              <span>peaks at layer 9</span>
+            </span>
+            <span className={`${styles.vdArrow} ${styles.vdArrowRight}`} />
+          </span>
+        </div>
+
+        <div className={styles.vdCol} aria-hidden="true">
+          <span className={styles.vdVoice} style={{ top: pct(64), height: pct(88) }} />
+          <span className={styles.vdTrain} style={{ top: pct(96), height: pct(24) }} />
+        </div>
+
+        <div className={styles.vdSide} aria-hidden="true">
+          <span className={`${styles.vdLabel} ${styles.vdLabelRight}`} style={{ top: pct(108) }}>
+            <span className={`${styles.vdArrow} ${styles.vdArrowLeft}`} />
+            <span className={styles.vdLabelText}>
+              <strong>Training band — layers 12–15</strong>
+              <span>98.8% of the full-depth effect</span>
+            </span>
+          </span>
+        </div>
       </div>
     </Frame>
   );

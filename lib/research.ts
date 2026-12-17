@@ -10,7 +10,7 @@ export const RESEARCH = {
   modified: "Dec 17, 2026",
   author: "David Fu",
   authorRole: "Chief AI Officer & Co-founder",
-  readingTime: "18 min read",
+  readingTime: "19 min read",
   image: {
     url: "/research/og/teaching-a-twin.png",
     alt: "As training strength rises, the twin's refusals of impossible tasks fall from 27 to 4 out of 60 while voice match climbs",
@@ -39,7 +39,7 @@ export const RESEARCH_PARTS = [
     isoDate: "2026-12-17",
     navDate: "Dec 2026",
     byline: "Technical report, companion to Shibasuke 1.0",
-    readingTime: "12 min read",
+    readingTime: "13 min read",
   },
 ] as const;
 

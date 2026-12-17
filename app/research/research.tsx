@@ -3,7 +3,14 @@ import { JsonLd } from "@/components/json-ld";
 import { PaperTexture } from "@/components/paper-texture";
 import { SeriesNav } from "@/components/blog/series-nav";
 import styles from "@/components/research/article.module.css";
-import { LoopFigure, RecipeFigure, TradeoffFigure, TrainVsLookupFigure } from "@/components/research/figures";
+import {
+  LoopFigure,
+  RecipeFigure,
+  RlpfLoopFigure,
+  TradeoffFigure,
+  TrainVsLookupFigure,
+  VoiceDepthFigure,
+} from "@/components/research/figures";
 import { PartNav } from "@/components/research/part-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -260,10 +267,32 @@ function PartTwo() {
           measurements that shaped it. It answers the first two questions and gets us closer on the third.
         </p>
 
+        <h3 className={styles.h2}>Knowledge leaves when people leave</h3>
+        <p>
+          When a developer leaves a team, the code stays but the reasoning behind it walks out the door. Why a service
+          retries three times and not five, which edge case a strange-looking branch guards against, what a terse commit
+          message actually meant: none of that survives in the repository. A Cognitive AI Twin is our way to capture
+          that reasoning while the person is still around, so the rest of the team can ask it afterward.
+        </p>
+        <p>
+          The twin watches a developer’s work, asks for the reasoning behind their decisions, and trains on their own
+          corrections through RLPF, Reinforcement Learning from Personal Feedback. A commit prompts the twin to guess the
+          intent. The developer corrects it. The twin trains on that correction, and its next guess is measurably
+          better.
+        </p>
+        <RlpfLoopFigure />
+        <p>
+          All of it runs on the developer’s own hardware, because the reasoning it captures is the most private thing
+          they produce. That sets the engineering. The model has to be small enough to train and serve on one consumer
+          GPU or an Apple M-series laptop. So the twin is a frozen SmolLM3-3B base with a small LoRA adapter per person
+          that carries everything personal, about 27 MB each. Everything below is about making an adapter that small
+          behave like a specific person who knows some things and, just as important, knows when it doesn’t.
+        </p>
+
         <h3 className={styles.h2}>Why it has to be trained in, not looked up</h3>
         <p>
-          A twin is only useful if it keeps a person’s knowledge after they leave, answers in something like their
-          voice, and is honest about what it hasn’t learned yet. The tempting shortcut is lookup: keep every correction
+          A twin is only useful if it keeps what a person taught it, answers in something like their voice, and is
+          honest about what it hasn’t learned yet. The tempting shortcut is lookup: keep every correction
           in a store and paste the closest ones into the prompt. In Part 1, lookup was good from day one but never
           improved. Now we know exactly why.
         </p>
@@ -393,6 +422,7 @@ function PartTwo() {
           that single layer recovered most of what a twelve-layer window did, and a control high in the network scored
           below the stock model.
         </p>
+        <VoiceDepthFigure />
         <p>
           In the same sweep, voice and clean tool calling moved in opposite directions across depth (Pearson r =
           −0.90). The window with the most voice called tools worst. That’s the voice-versus-judgment trade from Part
