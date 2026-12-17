@@ -1,20 +1,47 @@
 import { SITE_URL } from "./site";
 
 // The research note. It lives on /research itself as one page; new findings go
-// in as dated updates on that page rather than as separate posts.
+// in as numbered parts on that page (see RESEARCH_PARTS) rather than as separate posts.
 export const RESEARCH = {
   title: "Continual Learning for Cognitive AI Twins",
   date: "Oct 21, 2026",
   isoDate: "2026-10-21", // for <time>
-  isoModified: "2026-12-09", // last content change, for dateModified and sitemap lastModified
+  isoModified: "2026-12-17", // last content change, for dateModified and sitemap lastModified
+  modified: "Dec 17, 2026",
   author: "David Fu",
   authorRole: "Chief AI Officer & Co-founder",
-  readingTime: "6 min read",
+  readingTime: "18 min read",
   image: {
     url: "/research/og/teaching-a-twin.png",
     alt: "As training strength rises, the twin's refusals of impossible tasks fall from 27 to 4 out of 60 while voice match climbs",
   },
 };
+
+// The parts of the note, in order. The sidebar and each part's header read from here.
+export const RESEARCH_PARTS = [
+  {
+    id: "part-1",
+    label: "Part 1",
+    navTitle: "Learning without erasing",
+    title: "Teaching a twin a second thing without erasing the first",
+    date: "Oct 21, 2026",
+    isoDate: "2026-10-21",
+    navDate: "Oct 2026",
+    byline: "By David Fu, Chief AI Officer & Co-founder",
+    readingTime: "6 min read",
+  },
+  {
+    id: "part-2",
+    label: "Part 2",
+    navTitle: "The Shibasuke recipe",
+    title: "The Shibasuke recipe: a 3B twin that speaks in your voice and admits what it doesn’t know",
+    date: "Dec 17, 2026",
+    isoDate: "2026-12-17",
+    navDate: "Dec 2026",
+    byline: "Technical report, companion to Shibasuke 1.0",
+    readingTime: "12 min read",
+  },
+] as const;
 
 export const RESEARCH_DESCRIPTION =
   "Continual learning for AI twins: how we teach a model to learn from one person without catastrophic forgetting, using an 8% replay mix.";
@@ -60,7 +87,17 @@ export function researchJsonLd() {
           "personal AGI",
           "replay",
           "fine-tuning large language models",
+          "RLPF",
+          "Reinforcement Learning from Personal Feedback",
+          "LoRA",
+          "SmolLM3",
         ],
+        hasPart: RESEARCH_PARTS.map((part) => ({
+          "@type": "TechArticle",
+          headline: part.title,
+          datePublished: part.isoDate,
+          url: `${url}#${part.id}`,
+        })),
         about: [
           { "@type": "Thing", name: "Continual learning" },
           {

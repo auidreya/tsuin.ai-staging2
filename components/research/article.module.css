@@ -3,7 +3,8 @@
 
 .main {
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: hidden would make this the scroll container and break the sticky sidebar. */
+  overflow: clip;
   padding: clamp(48px, 7vw, 84px) 0 clamp(64px, 9vw, 104px);
 }
 
@@ -194,5 +195,418 @@
   font-size: var(--twin-caption);
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ------------------------------------------------------------------ Parts --
+   The note is split into parts. Wide screens: a sticky sidebar beside the
+   prose. Narrow: the same links as a sticky strip under the site header. */
+
+.layout {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  max-width: var(--container-max);
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.content {
+  min-width: 0;
+  max-width: var(--container-prose);
+}
+
+.aside {
+  position: relative;
+}
+
+.partNav {
+  position: sticky;
+  top: calc(var(--nav-height) + 32px);
+  padding-top: 6px;
+}
+
+.partNavHeading {
+  font-family: var(--font-twin);
+  font-size: var(--twin-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+}
+
+.partNavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  border-left: 1px solid var(--rule);
+}
+
+.partNavLink {
+  display: grid;
+  gap: 3px;
+  margin-left: -1px;
+  padding: 10px 0 10px 16px;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.partNavLink:hover {
+  color: var(--ink-2);
+}
+
+.partNavLink[aria-current] {
+  border-left-color: var(--twin-ink);
+  color: var(--ink-2);
+}
+
+.partNavLabel {
+  font-family: var(--font-twin);
+  font-size: var(--twin-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  font-weight: 700;
+}
+
+.partNavLink[aria-current] .partNavLabel {
+  color: var(--twin-ink);
+}
+
+.partNavTitle {
+  font-family: var(--font-human);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.partNavDate {
+  font-family: var(--font-twin);
+  font-size: var(--twin-caption);
+  letter-spacing: var(--tracking-twin);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Not sticky here: the site header grows taller on narrow screens, and a
+     sticky strip would slide under it. A plain row at the top is enough. */
+  .aside {
+    margin: 0 0 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .partNav {
+    position: static;
+    padding: 0;
+  }
+
+  .partNavHeading,
+  .partNavDate {
+    display: none;
+  }
+
+  .partNavList {
+    display: flex;
+    gap: 20px;
+    border-left: 0;
+    overflow-x: auto;
+  }
+
+  .partNavLink {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 -1px;
+    padding: 12px 0;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .partNavLink[aria-current] {
+    border-bottom-color: var(--twin-ink);
+  }
+
+  .partNavTitle {
+    font-size: 14px;
+  }
+}
+
+/* Each part opens with its own small masthead. */
+
+.part {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+  padding-top: 40px;
+}
+
+.part + .part {
+  margin-top: 56px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .part {
+    scroll-margin-top: 128px;
+  }
+}
+
+.partLabel {
+  font-family: var(--font-twin);
+  font-size: var(--twin-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--twin-ink);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.partTitle {
+  font-family: var(--font-human);
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+  margin: 0 0 14px;
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+
+.partMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--font-twin);
+  font-size: var(--twin-caption);
+  letter-spacing: var(--tracking-twin);
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+}
+
+.partMeta a {
+  color: inherit;
+}
+
+/* Only links inside running text: buttons (ButtonLink) keep their own colors. */
+.prose :where(p, li) a {
+  color: var(--twin-ink);
+  text-underline-offset: 2px;
+}
+
+.prose code {
+  font-family: var(--font-twin);
+  font-size: 0.82em;
+  letter-spacing: var(--tracking-twin);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 0.08em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+/* Part 2: headline numbers. */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 32px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.stat {
+  background: var(--paper-2);
+  padding: 18px 16px;
+}
+
+.statValue {
+  display: block;
+  font-family: var(--font-human);
+  font-size: clamp(24px, 4vw, 30px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--twin-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-twin);
+  font-size: var(--twin-caption);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Part 2: result tables. */
+
+.tableWrap {
+  margin: 28px 0;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xl);
+  background: var(--paper-2);
+}
+
+.table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  font-family: var(--font-twin);
+  font-size: 12.5px;
+  letter-spacing: var(--tracking-twin);
+}
+
+.table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 12px 16px 14px;
+  font-size: var(--twin-caption);
+  line-height: var(--leading-relaxed);
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+}
+
+.table th,
+.table td {
+  padding: 11px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table thead th {
+  font-size: var(--twin-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table .best td {
+  color: var(--ink-2);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--twin-ink) 8%, transparent);
+}
+
+/* Part 2: the four stages, spelled out. */
+
+.stages {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.stages li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.stages li:last-child {
+  border-bottom: 0;
+}
+
+.stageKey {
+  font-family: var(--font-twin);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-twin);
+  color: var(--twin-ink);
+  padding-top: 4px;
+}
+
+.stages b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.stages p {
+  margin: 0;
+  font-size: 0.94em;
+  line-height: 1.6;
+}
+
+/* Part 2: one quoted result, and a callout for a fix. */
+
+.quote {
+  margin: 28px 0;
+  padding: 2px 0 2px 22px;
+  border-left: 3px solid var(--twin-ink);
+  font-family: var(--font-human);
+  font-size: clamp(19px, 2.4vw, 22px);
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.callout {
+  margin: 28px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xl);
+  background: var(--paper-2);
+}
+
+.calloutTag {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-twin);
+  font-size: var(--twin-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  font-weight: 700;
+  color: var(--twin-ink);
+}
+
+.callout p {
+  margin: 0;
+}
+
+.partCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 4px 0 24px;
+}
+
+.notes {
+  margin: 28px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-twin);
+  font-size: var(--twin-caption);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-twin);
   color: var(--ink-muted);
 }

@@ -328,3 +328,36 @@ export function TrainVsLookupFigure() {
     </Frame>
   );
 }
+
+/* ---------------------------------------------------------------- Figure 4 --
+   Part 2: the ltc recipe. Four stages over a frozen base, built from the same
+   HTML boxes as the loop so labels wrap at any width. The style snapshot is the
+   accent: it ships nothing itself, it becomes GRPO's KL reference. */
+
+const RECIPE_STAGES = [
+  { step: "SFT", label: "Learns your corrections", sub: "15 epochs, plus a defer pool" },
+  { step: "DPO", label: "Sharpens the boundaries", sub: "a gentle preference pass" },
+  { step: "STYLE", label: "Freezes a snapshot of your voice", sub: "the reference for the next stage", accent: true },
+  { step: "GRPO", label: "Learns clean tool calls", sub: "laddered RL, held close to your voice" },
+];
+
+export function RecipeFigure() {
+  return (
+    <Frame
+      caption="The four stages of ltc, the recipe behind Shibasuke 1.0, from our December 2026 technical report."
+      note="All four train small LoRA adapters on layers 12 to 15 of a frozen SmolLM3-3B base. The style snapshot ships nothing on its own: it is the reference the RL stage is held close to, which is what keeps voice from eroding."
+    >
+      <div className={styles.loop}>
+        <ol className={styles.loopSteps}>
+          {RECIPE_STAGES.map((s) => (
+            <li key={s.step} className={`${styles.loopStep} ${s.accent ? styles.loopStepAccent : ""}`}>
+              <span className={styles.loopNo}>{s.step}</span>
+              <span className={styles.loopLabel}>{s.label}</span>
+              <span className={styles.loopSub}>{s.sub}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Frame>
+  );
+}

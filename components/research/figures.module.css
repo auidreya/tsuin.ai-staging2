@@ -271,3 +271,12 @@
   stroke-width: 2.5px;
   stroke-linejoin: round;
 }
+
+/* Figure 4 (Part 2 recipe): a quieter second line under each stage label. */
+.loopSub {
+  font-family: var(--font-twin);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  overflow-wrap: break-word;
+}
